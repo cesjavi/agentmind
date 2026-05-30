@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "System user",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    },
+    "agent": {
+      "title": "Agent",
+      "description": "AI Agent configuration",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["planner", "executor", "reviewer", "optimizer", "memory"] },
+        "description": { "type": "string" },
+        "promptId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "project": {
+      "title": "Project",
+      "description": "A group of tasks",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "task": {
+      "title": "Task",
+      "description": "A single task to be executed",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "completed", "failed"] },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "execution": {
+      "title": "Execution",
+      "description": "An instance of a task running",
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string" },
+        "agentId": { "type": "string" },
+        "status": { "type": "string" },
+        "result": { "type": "string" },
+        "feedbackScore": { "type": "number" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "execution_log": {
+      "title": "Execution Log",
+      "description": "Real-time logs for an execution",
+      "type": "object",
+      "properties": {
+        "executionId": { "type": "string" },
+        "message": { "type": "string" },
+        "level": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "prompt": {
+      "title": "Prompt",
+      "description": "Base prompt for an agent",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "currentVersionId": { "type": "string" },
+        "userId": { "type": "string" }
+      }
+    },
+    "prompt_version": {
+      "title": "Prompt Version",
+      "description": "A version of a prompt",
+      "type": "object",
+      "properties": {
+        "promptId": { "type": "string" },
+        "content": { "type": "string" },
+        "score": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "memory": {
+      "title": "Memory",
+      "description": "Semantic memory for agents",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "embedding": { "type": "array" },
+        "userId": { "type": "string" },
+        "metadata": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users": { "schema": "user", "description": "Users collection" },
+    "agents": { "schema": "agent", "description": "Agents collection" },
+    "projects": { "schema": "project", "description": "Projects collection" },
+    "tasks": { "schema": "task", "description": "Tasks collection" },
+    "executions": { "schema": "execution", "description": "Executions collection" },
+    "executions/{executionId}/logs": { "schema": "execution_log", "description": "Subcollection for execution logs" },
+    "prompts": { "schema": "prompt", "description": "Prompts collection" },
+    "prompt_versions": { "schema": "prompt_version", "description": "Prompt versions collection" },
+    "memories": { "schema": "memory", "description": "Long-term semantic memory" }
+  }
+}
